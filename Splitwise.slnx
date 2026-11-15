@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Splitwise.Api/Splitwise.Api.csproj" />
+  <Project Path="Splitwise.BLL/Splitwise.BLL.csproj" />
+  <Project Path="Splitwise.DAL/Splitwise.DAL.csproj" />
+  <Project Path="Splitwise.Tests/Splitwise.Tests.csproj" />
+</Solution>
