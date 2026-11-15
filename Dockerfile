@@ -1,13 +1,7 @@
 FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
 WORKDIR /src
-COPY Splitwise.sln .
-COPY Splitwise.Api/Splitwise.Api.csproj Splitwise.Api/
-COPY Splitwise.BLL/Splitwise.BLL.csproj Splitwise.BLL/
-COPY Splitwise.DAL/Splitwise.DAL.csproj Splitwise.DAL/
-COPY Splitwise.Tests/Splitwise.Tests.csproj Splitwise.Tests/
-RUN dotnet restore
 COPY . .
-RUN dotnet publish Splitwise.Api -c Release -o /app/publish --no-restore
+RUN dotnet publish Splitwise.Api/Splitwise.Api.csproj -c Release -o /app/publish
 
 FROM mcr.microsoft.com/dotnet/aspnet:8.0
 WORKDIR /app

@@ -13,18 +13,10 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: 8.0.x
+          dotnet-version: |
+            8.0.x
+            10.0.x
       - run: dotnet restore
       - run: dotnet build --no-restore -c Release
-      - run: dotnet test --no-build -c Release --verbosity normal
-
-  # ДЗ 4: Continuous Deployment. Запускається тільки після push в main і зелених тестів.
-  # У Render: Service -> Settings -> Deploy Hook. URL додай у GitHub:
-  # Settings -> Secrets and variables -> Actions -> RENDER_DEPLOY_HOOK_URL
-  deploy:
-    needs: build-and-test
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    steps:
-      - name: Trigger Render deploy
-        run: curl --fail -X POST "${{ secrets.RENDER_DEPLOY_HOOK_URL }}"
+      - run: dotnet test --no-build -c Release
+      
