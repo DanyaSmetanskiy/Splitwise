@@ -1,41 +1,30 @@
 # Splitwise API
 
 ASP.NET Core 8 Web API для обліку спільних витрат (клон Splitwise).
-Шари: `Splitwise.Api` (контролери) → `Splitwise.BLL` (бізнес-логіка, DTO, винятки, валідатори) → `Splitwise.DAL` (EF Core, сутності).
 
-## Запуск локально
+## Живий деплой
 
-```bash
-docker compose up -d                       # PostgreSQL
-dotnet run --project Splitwise.Api         # міграції застосуються самі
-```
-Swagger: `http://localhost:<port>/swagger`
+- API (Swagger): https://splitwise-1-re87.onrender.com/swagger
+- Хостинг API: Render (Docker)
+- База даних: Neon (PostgreSQL)
+- Безкоштовний Render «засинає», тому перший запит може йти до хвилини.
 
-Авторизація: `POST /auth/register` (email + пароль: мін. 6 символів, велика й мала літера, цифра, спецсимвол),
-`POST /auth/login` → `accessToken` → кнопка **Authorize** у Swagger.
+## Архітектура
 
-## Основні ендпоінти (усі під `[Authorize]`)
+- `Splitwise.Api`: контролери, Identity, обробка помилок, валідація
+- `Splitwise.BLL`: бізнес-логіка, DTO, винятки, FluentValidation
+- `Splitwise.DAL`: EF Core, сутності, міграції
+- `Splitwise.Tests`: xUnit-тести
 
-| Метод | URL | Що робить |
-|---|---|---|
-| POST/GET | `/api/groups` | створити групу / мої групи |
-| GET | `/api/groups/{id}` | група з учасниками |
-| POST | `/api/groups/{id}/members` | додати учасника за email |
-| POST/GET | `/api/groups/{id}/expenses` | додати витрату / список витрат |
-| GET | `/api/groups/{id}/balances` | баланси та мінімальні борги |
-| POST | `/api/groups/{id}/settlements` | повернути борг |
+## Що реалізовано
 
-## Тести
+1. Шар бізнес-логіки + авторизація через Microsoft Identity
+2. Кастомні винятки (глобальний обробник) + FluentValidation
+3. Unit-тести + GitHub Actions pipeline (вкладка Actions)
+4. Деплой: Render (API) + Neon (база)
 
-```bash
-dotnet test
-```
+## Як користуватись
 
-## Деплой (Render + Neon)
-
-1. Neon: створи проєкт, скопіюй connection string у форматі Npgsql:
-   `Host=...neon.tech;Database=neondb;Username=...;Password=...;SSL Mode=Require;Trust Server Certificate=true`
-2. Render: New → Web Service → цей репозиторій → Runtime **Docker**.
-   Environment: `ConnectionStrings__DefaultConnection` = рядок з Neon, `PORT` = `8080`.
-3. Render → Settings → Deploy Hook → скопіюй URL → GitHub Secret `RENDER_DEPLOY_HOOK_URL`.
-   У Render вимкни Auto-Deploy, щоб деплоїв тільки pipeline.
+1. `POST /auth/register`: email і пароль (наприклад, `Test123!`)
+2. `POST /auth/login`: скопіюй `accessToken`, натисни Authorize у Swagger
+3. Далі `/api/groups`, `/api/groups/{id}/expenses`, `/api/groups/{id}/balances`
