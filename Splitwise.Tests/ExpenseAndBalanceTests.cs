@@ -8,6 +8,9 @@ namespace Splitwise.Tests;
 
 public class ExpenseAndBalanceTests
 {
+    private static ExpenseService Expenses(AppDbContext db) =>
+        new(db, new FakeRateProvider(), TimeProvider.System);
+
     // Група: alice (власниця), bob, carol
     private static async Task<(AppDbContext db, AppUser a, AppUser b, AppUser c, int groupId)> SetupAsync()
     {
@@ -40,7 +43,7 @@ public class ExpenseAndBalanceTests
         var (db, a, _, _, groupId) = await SetupAsync();
         using var _db = db;
 
-        var expense = await new ExpenseService(db)
+        var expense = await Expenses(db)
             .CreateAsync(a.Id, groupId, new CreateExpenseDto("Dinner", 90m, null));
 
         Assert.Equal(3, expense.Splits.Count);
@@ -55,7 +58,7 @@ public class ExpenseAndBalanceTests
         using var _db = db;
         var eve = TestHelper.AddUser(db, "eve");
 
-        await Assert.ThrowsAsync<ForbiddenException>(() => new ExpenseService(db)
+        await Assert.ThrowsAsync<ForbiddenException>(() => Expenses(db)
             .CreateAsync(eve.Id, groupId, new CreateExpenseDto("Hack", 10m, null)));
     }
 
@@ -66,7 +69,7 @@ public class ExpenseAndBalanceTests
         using var _db = db;
         var eve = TestHelper.AddUser(db, "eve");
 
-        await Assert.ThrowsAsync<BusinessRuleException>(() => new ExpenseService(db)
+        await Assert.ThrowsAsync<BusinessRuleException>(() => Expenses(db)
             .CreateAsync(a.Id, groupId, new CreateExpenseDto("Dinner", 10m, new List<string> { eve.Id })));
     }
 
@@ -77,7 +80,7 @@ public class ExpenseAndBalanceTests
         using var _db = db;
 
         // alice заплатила 90, ділимо на трьох -> alice +60, bob -30, carol -30
-        await new ExpenseService(db).CreateAsync(a.Id, groupId, new CreateExpenseDto("Dinner", 90m, null));
+        await Expenses(db).CreateAsync(a.Id, groupId, new CreateExpenseDto("Dinner", 90m, null));
         // bob повертає alice 30 -> bob 0, alice +30
         await new SettlementService(db).CreateAsync(b.Id, groupId, new CreateSettlementDto(a.Id, 30m));
 

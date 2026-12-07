@@ -1,18 +1,23 @@
 namespace Splitwise.BLL.Dtos;
 
 // ---- Вхідні DTO (валідуються FluentValidation) ----
-public record CreateGroupDto(string Name);
+// Currency = null -> "UAH"
+public record CreateGroupDto(string Name, string? Currency = null);
 public record AddMemberDto(string Email);
 // ParticipantUserIds = null/порожньо -> ділимо порівну між усіма учасниками групи
-public record CreateExpenseDto(string Description, decimal Amount, List<string>? ParticipantUserIds);
+// Currency = null -> валюта групи; Date = null -> сьогодні (за Києвом)
+public record CreateExpenseDto(string Description, decimal Amount, List<string>? ParticipantUserIds,
+    string? Currency = null, DateOnly? Date = null);
 public record CreateSettlementDto(string ToUserId, decimal Amount);
 
 // ---- Вихідні DTO ----
 public record MemberDto(string UserId, string Email);
-public record GroupDto(int Id, string Name, DateTime CreatedAt, List<MemberDto> Members);
+public record GroupDto(int Id, string Name, string Currency, DateTime CreatedAt, List<MemberDto> Members);
 public record SplitDto(string UserId, decimal Amount);
+// Amount = сума у валюті групи (GroupCurrency); Original* = те, що ввів користувач
 public record ExpenseDto(int Id, string Description, decimal Amount, string PaidByUserId,
-    string PaidByEmail, DateTime CreatedAt, List<SplitDto> Splits);
+    string PaidByEmail, DateTime CreatedAt, List<SplitDto> Splits,
+    decimal OriginalAmount, string OriginalCurrency, decimal ExchangeRate, string GroupCurrency);
 public record SettlementDto(int Id, string FromUserId, string ToUserId, decimal Amount, DateTime CreatedAt);
 public record BalanceDto(string UserId, string Email, decimal Balance);
 public record DebtDto(string FromUserId, string ToUserId, decimal Amount);

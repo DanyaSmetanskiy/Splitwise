@@ -21,6 +21,7 @@ public class AppDbContext : IdentityDbContext<AppUser>
         base.OnModelCreating(b);
 
         b.Entity<Group>().Property(x => x.Name).HasMaxLength(100).IsRequired();
+        b.Entity<Group>().Property(x => x.Currency).HasMaxLength(3).IsRequired().HasDefaultValue("UAH");
 
         b.Entity<GroupMember>().HasKey(x => new { x.GroupId, x.UserId });
         b.Entity<GroupMember>().HasOne(x => x.Group).WithMany(g => g.Members)
@@ -29,6 +30,9 @@ public class AppDbContext : IdentityDbContext<AppUser>
             .HasForeignKey(x => x.UserId).OnDelete(DeleteBehavior.Restrict);
 
         b.Entity<Expense>().Property(x => x.Amount).HasPrecision(18, 2);
+        b.Entity<Expense>().Property(x => x.OriginalAmount).HasPrecision(18, 2);
+        b.Entity<Expense>().Property(x => x.OriginalCurrency).HasMaxLength(3).IsRequired().HasDefaultValue("UAH");
+        b.Entity<Expense>().Property(x => x.ExchangeRate).HasPrecision(18, 6).HasDefaultValue(1m);
         b.Entity<Expense>().Property(x => x.Description).HasMaxLength(200).IsRequired();
         b.Entity<Expense>().HasOne(x => x.Group).WithMany(g => g.Expenses)
             .HasForeignKey(x => x.GroupId);
