@@ -19,6 +19,9 @@ public class ConflictException(string message) : AppException(message, 409);
 
 public class BusinessRuleException(string message) : AppException(message, 400);
 
+// НБУ (зовнішній API) не відповідає -> 503
+public class ExchangeRateUnavailableException(string message) : AppException(message, 503);
+
 public class RequestValidationException : AppException
 {
     public IDictionary<string, string[]> Errors { get; }

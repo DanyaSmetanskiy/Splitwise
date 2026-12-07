@@ -15,6 +15,7 @@ public class GlobalExceptionHandler(ILogger<GlobalExceptionHandler> logger) : IE
             NotFoundException => (404, "Not found"),
             ForbiddenException => (403, "Forbidden"),
             ConflictException => (409, "Conflict"),
+            ExchangeRateUnavailableException => (503, "Exchange rate service unavailable"),
             UnauthorizedAccessException => (401, "Unauthorized"),
             _ => (500, "Internal server error")
         };

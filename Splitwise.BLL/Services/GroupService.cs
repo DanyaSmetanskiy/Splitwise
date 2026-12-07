@@ -14,6 +14,7 @@ public class GroupService(AppDbContext db) : IGroupService
         var group = new Group
         {
             Name = dto.Name.Trim(),
+            Currency = (dto.Currency ?? CurrencyDefaults.Group).Trim().ToUpperInvariant(),
             CreatedByUserId = userId,
             CreatedAt = DateTime.UtcNow
         };
@@ -63,6 +64,7 @@ public class GroupService(AppDbContext db) : IGroupService
     private static GroupDto ToDto(Group g) => new(
         g.Id,
         g.Name,
+        g.Currency,
         g.CreatedAt,
         g.Members.Select(m => new MemberDto(m.UserId, m.User.Email ?? m.User.UserName ?? "")).ToList());
 }

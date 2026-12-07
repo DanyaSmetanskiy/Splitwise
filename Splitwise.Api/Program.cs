@@ -3,6 +3,7 @@ using Microsoft.OpenApi.Models;
 using Splitwise.Api.Filters;
 using Splitwise.Api.Middleware;
 using Splitwise.BLL;
+using Splitwise.BLL.Services;
 using Splitwise.DAL;
 using Splitwise.DAL.Entities;
 
@@ -20,7 +21,8 @@ builder.Services.AddAuthorization();
 builder.Services.AddIdentityApiEndpoints<AppUser>()
     .AddEntityFrameworkStores<AppDbContext>();
 
-// --- Бізнес-логіка + FluentValidation ---
+// --- Бізнес-логіка + FluentValidation + клієнт НБУ ---
+builder.Services.Configure<NbuOptions>(builder.Configuration.GetSection("Nbu"));
 builder.Services.AddBusinessLogic();
 
 // --- Контролери + фільтр валідації DTO ---

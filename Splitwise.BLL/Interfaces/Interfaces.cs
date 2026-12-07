@@ -25,3 +25,10 @@ public interface IBalanceService
 {
     Task<GroupBalancesDto> GetBalancesAsync(string userId, int groupId);
 }
+
+// Провайдер курсів: сервіс витрат нічого не знає про HttpClient
+public interface IExchangeRateProvider
+{
+    // Скільки одиниць валюти `to` за 1 одиницю валюти `from` на дату `date`
+    Task<decimal> GetRateAsync(string from, string to, DateOnly date, CancellationToken ct = default);
+}
