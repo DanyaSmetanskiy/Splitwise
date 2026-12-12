@@ -21,7 +21,7 @@ public class ExpenseReceiptsController(IExpenseService expenses, IReceiptService
     [Consumes("multipart/form-data")]
     [RequestSizeLimit(RequestLimitBytes)]
     [RequestFormLimits(MultipartBodyLengthLimit = RequestLimitBytes)]
-    public async Task<ActionResult<ReceiptDto>> Upload(int id, [FromForm] IFormFile? file, CancellationToken ct)
+    public async Task<ActionResult<ReceiptDto>> Upload(int id, IFormFile? file, CancellationToken ct)
     {
         if (file is null)
             return Ok(await receipts.UploadAsync(User.GetUserId(), id, null, ct));
@@ -32,7 +32,7 @@ public class ExpenseReceiptsController(IExpenseService expenses, IReceiptService
     }
 
     [HttpGet("receipt")]
-    public async Task<ActionResult<ReceiptDto>> Upload(int id, IFormFile? file, CancellationToken ct) =>
+    public async Task<ActionResult<ReceiptDto>> GetReceipt(int id, CancellationToken ct) =>
         Ok(await receipts.GetAsync(User.GetUserId(), id, ct));
 
     [HttpDelete("receipt")]
