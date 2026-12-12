@@ -32,7 +32,7 @@ public class ExpenseReceiptsController(IExpenseService expenses, IReceiptService
     }
 
     [HttpGet("receipt")]
-    public async Task<ActionResult<ReceiptDto>> GetReceipt(int id, CancellationToken ct) =>
+    public async Task<ActionResult<ReceiptDto>> Upload(int id, IFormFile? file, CancellationToken ct) =>
         Ok(await receipts.GetAsync(User.GetUserId(), id, ct));
 
     [HttpDelete("receipt")]
