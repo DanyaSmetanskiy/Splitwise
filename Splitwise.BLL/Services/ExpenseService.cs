@@ -82,6 +82,14 @@ public class ExpenseService(AppDbContext db, IExchangeRateProvider rates, TimePr
             .ToList();
     }
 
+    public async Task<ExpenseDto> GetByIdAsync(string userId, int expenseId)
+    {
+        var expense = await ExpenseAccess.LoadAsync(db, userId, expenseId);
+        var payerEmail = expense.Group.Members
+            .FirstOrDefault(m => m.UserId == expense.PaidByUserId)?.User.Email ?? "";
+        return ToDto(expense, payerEmail, expense.Group.Currency);
+    }
+
     // Ділимо порівну в копійках; залишок (1 коп.) роздаємо першим учасникам,
     // тому сума часток завжди дорівнює сумі витрати.
     public static List<(string UserId, decimal Amount)> SplitEqually(decimal amount, IReadOnlyList<string> userIds)
@@ -98,5 +106,6 @@ public class ExpenseService(AppDbContext db, IExchangeRateProvider rates, TimePr
     private static ExpenseDto ToDto(Expense e, string payerEmail, string groupCurrency) => new(
         e.Id, e.Description, e.Amount, e.PaidByUserId, payerEmail, e.CreatedAt,
         e.Splits.Select(s => new SplitDto(s.UserId, s.Amount)).ToList(),
-        e.OriginalAmount, e.OriginalCurrency, e.ExchangeRate, groupCurrency);
+        e.OriginalAmount, e.OriginalCurrency, e.ExchangeRate, groupCurrency,
+        e.ReceiptKey != null);
 }
