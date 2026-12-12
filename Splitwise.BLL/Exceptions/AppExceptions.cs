@@ -22,6 +22,9 @@ public class BusinessRuleException(string message) : AppException(message, 400);
 // НБУ (зовнішній API) не відповідає -> 503
 public class ExchangeRateUnavailableException(string message) : AppException(message, 503);
 
+// Файлове сховище (S3) не налаштоване або не відповідає -> 503
+public class StorageUnavailableException(string message) : AppException(message, 503);
+
 public class RequestValidationException : AppException
 {
     public IDictionary<string, string[]> Errors { get; }

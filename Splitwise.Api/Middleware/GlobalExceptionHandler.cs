@@ -16,6 +16,11 @@ public class GlobalExceptionHandler(ILogger<GlobalExceptionHandler> logger) : IE
             ForbiddenException => (403, "Forbidden"),
             ConflictException => (409, "Conflict"),
             ExchangeRateUnavailableException => (503, "Exchange rate service unavailable"),
+            StorageUnavailableException => (503, "File storage unavailable"),
+            // перевищено [RequestSizeLimit] / [RequestFormLimits]
+            BadHttpRequestException { StatusCode: 413 } => (413, "Payload too large"),
+            InvalidDataException => (413, "Payload too large"),
+            BadHttpRequestException bad => (bad.StatusCode, "Bad request"),
             UnauthorizedAccessException => (401, "Unauthorized"),
             _ => (500, "Internal server error")
         };

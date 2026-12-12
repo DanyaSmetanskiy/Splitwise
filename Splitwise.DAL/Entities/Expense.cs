@@ -22,5 +22,10 @@ public class Expense
 
     public DateTime CreatedAt { get; set; }
 
+    // Метадані фото чека (сам файл лежить у приватному бакеті; усе nullable)
+    public string? ReceiptKey { get; set; }          // receipts/{expenseId}/{guid}.{ext}
+    public string? ReceiptContentType { get; set; }  // image/jpeg | image/png | image/webp
+    public string? ReceiptFileName { get; set; }     // очищене початкове ім'я
+
     public List<ExpenseSplit> Splits { get; set; } = new();
 }

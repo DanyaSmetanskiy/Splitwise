@@ -34,6 +34,9 @@ public class AppDbContext : IdentityDbContext<AppUser>
         b.Entity<Expense>().Property(x => x.OriginalCurrency).HasMaxLength(3).IsRequired().HasDefaultValue("UAH");
         b.Entity<Expense>().Property(x => x.ExchangeRate).HasPrecision(18, 6).HasDefaultValue(1m);
         b.Entity<Expense>().Property(x => x.Description).HasMaxLength(200).IsRequired();
+        b.Entity<Expense>().Property(x => x.ReceiptKey).HasMaxLength(200);
+        b.Entity<Expense>().Property(x => x.ReceiptContentType).HasMaxLength(50);
+        b.Entity<Expense>().Property(x => x.ReceiptFileName).HasMaxLength(255);
         b.Entity<Expense>().HasOne(x => x.Group).WithMany(g => g.Expenses)
             .HasForeignKey(x => x.GroupId);
         b.Entity<Expense>().HasOne(x => x.PaidBy).WithMany()

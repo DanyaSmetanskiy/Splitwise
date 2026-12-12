@@ -21,8 +21,9 @@ builder.Services.AddAuthorization();
 builder.Services.AddIdentityApiEndpoints<AppUser>()
     .AddEntityFrameworkStores<AppDbContext>();
 
-// --- Бізнес-логіка + FluentValidation + клієнт НБУ ---
+// --- Бізнес-логіка + FluentValidation + клієнт НБУ + сховище чеків ---
 builder.Services.Configure<NbuOptions>(builder.Configuration.GetSection("Nbu"));
+builder.Services.Configure<StorageOptions>(builder.Configuration.GetSection("Storage"));
 builder.Services.AddBusinessLogic();
 
 // --- Контролери + фільтр валідації DTO ---
